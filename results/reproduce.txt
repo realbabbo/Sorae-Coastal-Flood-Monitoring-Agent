@@ -1,3 +1,7 @@
+PASS KMA original HTML: SHA-256 79/79 (KST 2024-08-22 and 2024-08-23).
+Rebuilt from KMA HTML: 79 KST timestamps x 4 stations, RN60 missing=23.
+Rebuilt inputs: 40 + 44 - 5 = 79 timestamps; 76 within +/-60 min.
+PASS RN60 316/316 (including 23 missing). Both rebuilt inputs match the submission.
 PASS synthetic factorial: 12960 combinations, action differences=580, fewer conflicts observed=840
 Fixed early-stop permutations 24: min=241 max=279 lessThan246=6 equal246=2
 PASS API: station/time, duplicates, schema, invalid response, outage, fallback, safety override, 3 mock model decisions
@@ -10,7 +14,6 @@ Replay: 76 eligible, 3 outside. Full=304 adaptive=246 saved=19.08% agreement=76/
 Actions: priority=37 verify=39 monitor=0. Reads: 2=17 3=24 4=35
 PASS exact reproduction of all comparison rows and traces
 PASS missing source data rejected
-PASS RN60 reference CSV: 79 times, 316/316 fields, missing=23. Original pages in course ZIP.
 Observed timestamps: 76
 History vs reset: 35 different orders, 0 different read counts, 0 different decisions.
 Total reads (history/reset/full): 246/246/304
@@ -26,3 +29,5 @@ Full reads=4 decision=verify conflicts=1
 08-22 frames=20 full=80 read=60 monitor=0 verify=0 priority=20
 08-23 frames=56 full=224 read=186 monitor=0 verify=39 priority=17
 PASS 76/76 agreement. 304 -> 246, saved 58 (19.08%).
+PASS regenerated outputs: compare.csv, runs.json, orders.csv, observations.csv, synthetic.csv.
+PASS online full: reproduced/online/

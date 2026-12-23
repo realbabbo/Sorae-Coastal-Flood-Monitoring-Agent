@@ -1,0 +1,5 @@
+PASS fresh build without replay.csv, minute.csv, kma_check.csv or prior agent outputs.
+PASS rejected a changed RN60.
+PASS rejected a missing station.
+PASS rejected a damaged KMA page, without falling back to a CSV.
+PASS rejected a missing KMA timestamp.

@@ -15,3 +15,8 @@ bin/
 assets/
 results/observations.csv
 results/synthetic.csv
+
+.kma-cache/
+reproduced/
+.verify-work.*
+data/kma_202408.tar.xz

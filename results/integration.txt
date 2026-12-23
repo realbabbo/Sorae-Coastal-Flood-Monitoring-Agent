@@ -1,4 +1,4 @@
-cc -std=c11 -Wall -Wextra -Wpedantic -O2 -Isrc -Ivendor/cjson tests/feedback.c src/policy.c src/data.c src/engine.c src/adapter.c src/net.c src/record.c vendor/cjson/cJSON.c -lcurl -lm -o bin/feedback_test
+make: 'bin/feedback_test' is up to date.
 PASS isolated feedback write, outcome validation, earlier-only read
 PASS no credentials: exit 2, no live output
 Replay: 76 eligible, 3 outside. Full=304 adaptive=246 saved=19.08% agreement=76/76

@@ -4,6 +4,25 @@
 
 소래출장소 앞 통로를 언제 점검해야 할까? 2024년 8월 22일 시흥 관측소의 직전 한 시간 강수량은 세 촬영 시각 모두 0 mm였지만, 만조 때 통로가 잠겨 있었다. 이 프로그램은 인천의 만조 예보와 네 관측소의 강수 기록을 읽어 추가 조회 지점을 선택하고 담당자에게 현장 점검 여부와 재조회 간격을 제안한다.
 
+## 보고서의 실험을 다시 실행하려면
+
+[**소스 ZIP 다운로드**](https://github.com/realbabbo/Sorae-Coastal-Flood-Monitoring-Agent/archive/refs/heads/main.zip) 후 압축을 푼다. Linux 또는 Windows의 WSL에서 Makefile이 있는 폴더로 이동해 아래 명령을 실행한다. 개발 도구 준비는 2절에 있다.
+
+```sh
+make -s verify
+```
+
+**다른 제출 파일과 API 키는 필요 없다.** 처음에는 인터넷으로 기상청 매분 표 79개를 받는다. 프로그램은 원문 해시와 시각을 확인하고, 네 관측소의 직전 60분 강수량 316개를 다시 읽어 실험 입력을 만든다. 저장된 실험 결과와 새 결과를 대조한 후 마지막에 `PASS online full`이 표시된다.
+
+| 검증 순서 | 정상 실행 시 확인할 내용 | 기록 |
+| --- | --- | --- |
+| 원문 검증 | HTML 79/79 일치, 강수 기록 316/316 일치, 결측 23개 포함 | [원문 검사](results/verify_raw.txt) |
+| 입력 재생성 | 기본 40 + 추가 44 − 중복 5 = 79시점, 집중 감시 대상 76시점 | [추출·재구성 코드](tests/verify_aws.c) |
+| 관측 실험 | 권고 76/76 일치, 지점별 조회 304 → 246회 | [시점별 대조](results/compare.csv) |
+| 이력과 한계 | 이력 초기화 시 35개 순서 변경, 합성 입력 12,960건 중 권고 차이 580건 | [전체 실행 기록](results/reproduce.txt) |
+
+인터넷을 사용할 수 없으면 `make -s offline`으로 [기상청 강수 기록](data/aws_precip.csv)부터 재계산한다. 이때 웹페이지 원문은 검사하지 않는다. [상세 검증 절차](docs/VALIDATION.md) · [출처 및 이용 조건](docs/DATA.md)
+
 ## 코드와 검증 결과 바로 보기
 
 | 확인할 내용 | 소스 코드 | 실행 근거 |
@@ -20,7 +39,7 @@
 
 [실행 기록](results/reproduce.txt) · [발표와 보고서의 근거](docs/VALIDATION.md) · [합성 사례 해설](Verification/REVIEW.md)
 
-공개 저장소에는 관측값, 코드, 검증 결과를 수록했다. 현장 사진은 [원자료 123~125쪽](https://www.ii.re.kr/storage/data/2026/01/22/DATA_ATTACH_1769069829900.pdf#page=123)에서 확인할 수 있다. 과제 제출 ZIP에는 사진과 기상청 매분 원문 보관본도 포함되어 있다.
+기상청(2024)의 [지상(방재, AWS) 기상관측자료](https://www.data.go.kr/data/15043647/fileData.do)를 공공누리 제1유형(출처 표시)에 따라 이용했다. [기상청 저작권 정책](https://www.weather.go.kr/kma/guide/copyright.jsp)을 고려해 웹페이지 전체는 배포하지 않는다. 현장 사진은 [자료집 123~125쪽](https://www.ii.re.kr/storage/data/2026/01/22/DATA_ATTACH_1769069829900.pdf#page=123)에서 확인할 수 있다.
 
 ## 1. 브라우저에서 실행
 
@@ -30,30 +49,32 @@
 4. 입력에서 8월 23일 **06:44**와 **06:45**를 차례로 고르고 **대응 의사결정**을 선택한다. 재확인에서 우선점검으로 전환되는 과정은 발표 13~15쪽과 같다.
 5. **모의 API** 입력에서는 관찰 유지 제안을 받더라도 에이전트가 우선점검을 권하는지 확인한다. 외부 서비스가 호출되지 않는다.
 
-화면에는 C 프로그램에서 내보낸 기록과 소스, 사진, WebAssembly가 포함되어 있다. 브라우저는 같은 C 판단 함수를 WebAssembly로 다시 실행해 결과를 확인한다. 이 화면은 개별 입력을 선택하는 검증용이다. 발표 순서에 맞춘 4분 53초 동영상과 자동 시연은 별도 제출 묶음에 있다.
+화면에는 C 프로그램에서 내보낸 기록과 소스, 현장 기록, WebAssembly가 포함되어 있다. 브라우저는 같은 C 판단 함수를 WebAssembly로 다시 실행해 결과를 확인한다. 이 화면은 개별 입력을 선택하는 검증용이다. 발표 순서에 맞춘 4분 53초 동영상과 자동 시연은 별도 제출 묶음에 있다.
 
-## 2. 소스에서 전체 실험 재현
+## 2. 실험 환경과 명령
 
-Linux 또는 WSL 환경에서 C11 컴파일러, GNU Make, libcurl 개발 헤더, tar, xz, sha256sum이 필요하다. cJSON 소스와 라이선스는 vendor/cjson에 포함했다. 아래 명령은 저장소를 내려받은 뒤 오프라인으로도 실행된다.
+**개발 환경**은 Linux 또는 WSL의 C11 컴파일러, GNU Make, libcurl 개발 헤더, curl, CA 인증서와 기본 도구(awk, cmp, sha256sum)다. cJSON은 저장소에 포함되어 있다. Debian·Ubuntu에서 필요한 도구가 없을 때만 다음과 같이 준비한다.
 
 ```sh
-git clone https://github.com/realbabbo/Sorae-Coastal-Flood-Monitoring-Agent.git
-cd Sorae-Coastal-Flood-Monitoring-Agent
-make -s verify
+sudo apt-get update
+sudo apt-get install -y build-essential libcurl4-openssl-dev curl ca-certificates coreutils diffutils mawk
 ```
 
-공개본은 원문에서 추출한 316개 값을 재생 입력과 대조한다. 제출 ZIP의 `Source/data/kma_202408.tar.xz`를 이 저장소의 `data/`에 넣으면 원문 해시 검사와 RN60 재추출까지 실행된다.
+압축을 푼 폴더 안에서 `make -s verify`를 실행한다. Windows에서 위 도구를 준비한 기본 WSL 배포판이 있다면 `VERIFY.cmd`를 더블클릭해 같은 명령을 호출할 수 있다. `START.html`은 사례를 보는 별도 시연 화면이다.
 
-압축 파일로 받았다면 Makefile이 있는 디렉터리에서 마지막 줄만 실행한다. Ubuntu에서 준비할 패키지는 build-essential, libcurl4-openssl-dev, xz-utils이다. 실행 시 bin과 results에 빌드 결과와 실행 기록을 쓴다.
+| 명령 | 실행 내용 | 새로 생성되는 파일 또는 확인 기준 |
+| --- | --- | --- |
+| `make -s verify` | 기상청 원문 확인부터 5개 실험 결과 파일 대조까지 | `reproduced/online/`에 입력·결과·PASS 생성 |
+| `make -s raw` | HTML 원문 검사와 강수량 재추출만 수행 | `reproduced/raw/`에 기록 316개와 입력 2종 생성 |
+| `make -s offline` | 동봉한 관측소별 강수 기록에서 동일 실험 재계산 | `reproduced/offline/`에 별도 저장 |
+| `make -s check-repro` | 기존 입력·결과 없이 재생성하고 변조·누락 4종 검사 | [검사 기록](results/repro_checks.txt) |
+| `make -s test` | 동봉한 입력으로 C 단위 검사와 재생 | 34,468개 검사, results 갱신 |
+| `make -s audit` | 이력, 합성 입력, 충돌 반례와 발표 수치 점검 | 35개 순서 변화, 불일치 580건 |
+| `make -s demo` | 브라우저와 모의 연동 시험 | 5절 추가 환경 필요 |
 
-| 명령 | 확인할 내용 | 기준 |
-|---|---|---|
-| `make -s verify` | 단위·통합·원자료·비교·경계값 검사 | 마지막 줄 PASS 76/76, 304 → 246 |
-| `make -s test` | C 빌드와 단위 검사, 실행 기록 갱신 | 34,468개 검사 통과 |
-| `make -s raw` | 공개 CSV와 기상청 RN60 추출 기록 대조 | 79개 시각, 316개 값 일치 |
-| `make -s audit` | 이력 초기화, 합성 사례, 신현동 반례, 발표 수치 | 35개 순서 변화, 불일치 580건 |
-| `bin/sorae --compare` | 전수·선택 조회 비교 | results/compare.csv |
-| `bin/sorae --export` | 조회 순서와 판단 근거를 JSON으로 출력 | 76개 기록과 별도 시뮬레이션 4건 |
+**결과 확인**은 `reproduced/online/results/compare.csv`에서 시작한다. `runs.json`에는 판단 근거, `orders.csv`에는 고정 순서 24개, `observations.csv`에는 기억 초기화 대조, `synthetic.csv`에는 합성 입력 교차표가 담긴다. 프로그램은 이 다섯 파일을 새로 만든 뒤 [기준 해시](Verification/outputs.sha256)와 대조한다. [직접 실행 예시](results/reproduce.txt)를 참고한다.
+
+**연결이 끊기면** 같은 명령을 다시 실행한다. 원문은 컴퓨터의 `.kma-cache/`에만 저장하고 검증을 통과한 파일을 재사용한다. 원문이 변경되면 검사를 멈춘다. 오프라인 재현은 직접 선택해야 한다. [실패 원인별 조치](docs/VALIDATION.md)를 참고한다.
 
 [Verification/study.c](Verification/study.c)가 8월 22일 06:48, 23일 06:10·06:11·06:44·06:45를 순서대로 출력한다. 두 날짜의 결과와 고조위 경계, 상충 기록, 감시 시간도 검사하며 불일치 시 종료 코드 1을 반환한다.
 

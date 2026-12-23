@@ -13,6 +13,6 @@ find src tests web vendor Verification -type f \( -name '*.c' -o -name '*.h' -o 
  esac
  printf '%s,%s,%s,%s\n' "$g" "$f" "$(wc -l < "$f")" "$(wc -c < "$f")"
 done
-for f in Makefile LIVE_RUN.cmd REPLAY.cmd;do
+for f in Makefile LIVE_RUN.cmd REPLAY.cmd VERIFY.cmd;do
  printf 'build,%s,%s,%s\n' "$f" "$(wc -l < "$f")" "$(wc -c < "$f")"
 done

@@ -1,29 +1,36 @@
 # 소래포구 연안 침수 감시 에이전트
 
-박승희 · 2026. 12. 24. · v4.0
+박승희 · 컴퓨터공학특강 V · 2026. 12. 24. · v4.0
 
-## 실행 근거
+## 1. 강수 기록에서 실험 입력까지
 
-## 1. 관측 근거와 시험 방법
+[자료의 출처와 이용 조건](DATA.md) · [원문 다운로드](../Verification/download.sh) · [C 추출기](../tests/verify_aws.c) · [재현 절차](../Verification/reproduce.sh)
 
-보고서 3~4쪽과 발표 6~10쪽에 해당한다. data/replay.csv 40시점과 data/minute.csv 44시점에서 중복 5시점을 통합했다. 79시점 중 만조 전후 60분 밖의 오후 3개 시점을 제외했다. 제출 ZIP의 Source/data/kma_202408.tar.xz에 기상청 원문을 보관했다. 공개본의 make raw는 추출한 316개 값을 재생 입력과 대조한다. 보관본이 data/에 있으면 원문 해시 검사와 재추출을 수행한다. 23개 결측을 포함해 전부 일치했다. 조석표와 강수 원문은 각각 예측과 관측으로 구분한다.
+1. `make -s verify`는 관측 시각 목록, 조석표와 촬영 시각 파일의 해시를 확인한다. 처음 실행할 때 기상청에서 79개 매분 표를 순서대로 받는다. API 인증키나 제출용 별도 파일이 필요 없다.
+2. [기준 해시](../results/kma_raw.sha256)와 각 HTML의 SHA-256을 대조한다. C 추출기가 표에 표시된 일시와 강수 열의 순서를 검사하고 네 지점의 강수 기록을 읽는다. 조회 시각당 각 지점이 한 번씩 나와야 한다.
+3. 네 지점의 RN60 316개 중 23개는 결측이다. [조석표](../data/forecast.csv)의 만조 전후 0·5·10·15·20·30·45·60분과 촬영 시각을 합쳐 기본 40시점을 만든다. 23일 06:06~06:49의 44시점을 추가하고 겹치는 5개를 통합한다. 22일 15:43, 15:54, 16:00을 제외해 76시점을 비교한다.
+4. 생성한 입력과 지점별 대조표의 해시를 [제출 기준](../Verification/fields.sha256)과 비교한다. 이어서 새로 만든 입력만 있는 작업 폴더에서 C 프로그램을 실행한다. 미리 저장된 권고는 에이전트에 제공되지 않는다.
+5. [결과 기준](../Verification/outputs.sha256)에 따라 시점별 비교, 실행 기록, 고정 순서 24개, 기억 초기화, 합성 실험의 다섯 파일을 대조한다. 성공하면 `reproduced/online/PASS`에 `online full`이 기록된다. 실행 로그의 마지막 줄로 현재 시도의 성공을 판단한다.
 
-## 2. 구현과 시연
+## 2. 실패와 재시도
 
-| 발표 | 보고서 | 실행 근거 |
-|---|---|---|
-| 6~10쪽 | 3~5, 8쪽 | 자료 결합은 src/data.c, 최근 이력 선택은 src/engine.c와 src/policy.c |
-| 11~12쪽 | 6~9쪽 | plan, acquire, evaluate, needs_more, enforce, interval |
-| 13~15쪽 | 10~11쪽 | results/runs.json, Verification/study.c |
-| 16~17쪽 | 9쪽 | tests/live_mock.c, tests/live_mock.mjs, results/live_mock.txt |
-| 18~19쪽 | 11~12쪽 | results/compare.csv, Verification/observations.csv, results/orders.csv |
-| 20~21쪽 | 13쪽 | Verification/conflict_case.c, Verification/synthetic.csv |
-| 22~25쪽 | 3, 13~14쪽 | 현장조사 기록과 후속 연구 계획 |
+- **네트워크 중단** 시 같은 명령을 다시 실행한다. 검증한 파일은 재사용하고 누락 파일만 추가로 받는다. 전체를 새로 받으려면 `.kma-cache`를 다른 위치로 옮긴 후 실행한다.
+- **해시 불일치** 시 해당 파일명을 확인한다. 캐시 손상이라면 그 파일만 다른 위치로 옮긴 후 다시 시도한다. 사이트 변경으로 새 응답이 달라졌다면 원문 일치를 주장할 수 없다. 비교 기준은 자동으로 변경하지 않는다.
+- **오프라인**에서는 `make -s offline`으로 [기상청 관측값](../data/aws_precip.csv)부터 같은 입력 및 결과를 만든다. HTML 검사는 생략되며 결과는 `reproduced/offline/`에 구분해 저장한다. 온라인 검사가 실패해도 이 모드로 자동 전환하지 않는다.
+- **실패 검증**은 `make -s check-repro`로 다시 시험할 수 있다. 완성된 입력과 결과를 빼고 재생성한 뒤, 강수량 변경·지점 누락·손상된 원문·시점 누락을 각각 주입한다. [시험 내역](../results/repro_checks.txt)을 참고한다.
 
-## 3. 검증 기록
+## 3. 보고서와 발표의 근거
 
-results/test.txt는 C 단위 검사, results/integration.txt는 결과 저장과 입력 누락 검사, results/browser.txt는 브라우저 동작과 실행 경로의 일치 검사다. results/verify_raw.txt에는 원문을 직접 대조한 결과가 있다. results/reproduce.txt는 make -s verify의 출력이다. 실시간 서비스에 인증 키를 보내지 않고 수행한 검증이다.
+| 보고서 | 발표 | 검증 자료 |
+| --- | --- | --- |
+| 4쪽 표 4 | 6·18쪽 | [RN60 대조](../results/kma_check.csv) · [원문 검증](../results/verify_raw.txt) |
+| 5~8쪽 | 7~15쪽 | [관측과 계획](../src/engine.c) · [판단 순서](../src/policy.c) |
+| 9쪽 | 16~17쪽 | [모의 서비스](../tests/live_mock.c) · [피드백·장애](../results/live_mock.txt) |
+| 10~11쪽 | 13~15·18쪽 | [다섯 시각](../Verification/study.c) · [76시점의 결과](../results/compare.csv) |
+| 12쪽 | 19쪽 | [이력 대조](../Verification/observations.csv) · [순서 대조](../results/orders.csv) |
+| 13쪽 | 20~21쪽 | [상충 사례](../Verification/conflict_case.c) · [합성 교차표](../Verification/synthetic.csv) |
+| 16쪽 | 실험 재현 | [전체 실행 기록](../results/reproduce.txt) · [오프라인 기록](../results/offline.txt) · [브라우저 기록](../results/browser.txt) |
 
-## 4. 후속 연구
+## 4. 해석 범위
 
-인천과 소래포구 사이에서 관측한 14분은 2024년 8월 22일의 사례다. 통로 표고와 수위를 같은 기준면에서 측정하고 첫 침수 시각과 권고 시각을 대조해야 한다. 지반 변동, 해수면 장기 추세, 배수 여건의 영향과 관측 기록 충돌 시 병행 처리의 효과도 향후 검증 대상이다.
+관측자료 76시점에서 두 방식의 권고가 일치했다. 조회 횟수는 지점별 강수 기록을 읽은 수다. 합성 자료는 충돌과 결측을 포함하는 별도 시험이다. 브라우저 81건은 관측 76건, 시뮬레이션 4건, 모의 연동 1건으로 구성된다. 외부 LLM을 호출하지 않았다. 현장 침수 탐지율과 점검 소요 시간은 후속 연구 대상이다.

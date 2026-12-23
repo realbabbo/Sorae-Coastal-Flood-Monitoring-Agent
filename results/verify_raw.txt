@@ -1,2 +1,5 @@
-KMA tables: 79, matching RN60 fields: 316/316 (including missing=23)
-PASS archived minute reports and RN60 reference.
+PASS KMA original HTML: SHA-256 79/79 (KST 2024-08-22 and 2024-08-23).
+Rebuilt from KMA HTML: 79 KST timestamps x 4 stations, RN60 missing=23.
+Rebuilt inputs: 40 + 44 - 5 = 79 timestamps; 76 within +/-60 min.
+PASS RN60 316/316 (including 23 missing). Both rebuilt inputs match the submission.
+PASS online raw: reproduced/raw/

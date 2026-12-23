@@ -13,8 +13,9 @@ windows: | bin
 	$(ZIG) cc -target x86_64-windows-gnu $(CFLAGS) -s $(APP) -lwinhttp -lws2_32 -o bin/Sorae.exe
 wasm:
 	$(ZIG) cc -target wasm32-freestanding -std=c11 -Oz -nostdlib -Wl,--no-entry -Wl,--export=choose -Wl,--export=needs_more -Wl,--export=trigger -Wl,--export=enforce -Wl,--export=interval -Wl,--export=action -Wl,--export=accept_outcome -s src/policy.c -o web/policy.wasm
-test: bin/sorae
+bin/unit: tests/unit.c $(CORE) src/agent.h
 	$(CC) $(CFLAGS) tests/unit.c $(CORE) -lcurl -lm -o bin/unit
+test: bin/sorae bin/unit
 	KMA_AUTH_KEY=unit-key KHOA_SERVICE_KEY=unit-key OPENAI_API_KEY=unit-key ./bin/unit
 	./bin/sorae --compare
 	./bin/sorae --export > results/runs.json
@@ -24,8 +25,8 @@ ui: start
 	mkdir -p assets
 	node tests/browser.mjs
 .PHONY: all windows wasm test start ui
-bin/verify_aws: tests/verify_aws.c $(CORE)
-	$(CC) $(CFLAGS) tests/verify_aws.c $(CORE) -lcurl -lm -o $@
+bin/verify_aws: tests/verify_aws.c
+	$(CC) $(CFLAGS) $< -o $@
 bin/feedback_test: tests/feedback.c $(CORE)
 	$(CC) $(CFLAGS) tests/feedback.c $(CORE) -lcurl -lm -o $@
 
@@ -43,13 +44,16 @@ audit: bin/check_sorae bin/conflict_case bin/study
 	cmp results/synthetic.csv Verification/synthetic.csv
 	bin/conflict_case
 	bin/study
+REPRO = bin/verify_aws bin/sorae bin/unit bin/feedback_test bin/check_sorae bin/conflict_case bin/study
 raw: bin/verify_aws
-	sh Verification/raw.sh
-verify:
-	$(MAKE) test
-	sh tests/integration.sh
-	$(MAKE) raw
-	$(MAKE) audit
+	sh Verification/reproduce.sh online raw
+verify: $(REPRO)
+	sh Verification/reproduce.sh online full
+offline: $(REPRO)
+	sh Verification/reproduce.sh offline full
+check-repro: $(REPRO)
+	sh tests/repro_checks.sh
+.PHONY: offline check-repro
 demo:
 	node web/build.mjs
 	mkdir -p assets
