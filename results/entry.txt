@@ -1,0 +1,2 @@
+PASS 00_START: automatic replay without clicks. 06:44 (4 reads, verify 180s), 06:45 (2 reads, priority 60s).
+PASS no presentation, no video, no external requests; WASM active; 0 page errors.

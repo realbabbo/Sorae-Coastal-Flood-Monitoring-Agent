@@ -1,6 +1,6 @@
 /*
- * Supplementary tests for the Sorae coastal flood monitoring agent, v4.0.
- * Run in the v4.0 repository root as described in REVIEW.md.
+ * Supplementary tests for the Sorae coastal flood monitoring agent, v5.0.
+ * Run in the v5.0 repository root as described in REVIEW.md.
  * Does not contact external services, alter inputs or write to the repository.
  */
 #include "agent.h"
@@ -27,7 +27,7 @@ static void compare_memory(void) {
     static History cases[2];
     int n = 0, changed = 0, countdiff = 0, actiondiff = 0, fullmatch = 0;
     int reads[3] = {0};
-    check(load_data(&data), "Run from v4.0 root with the original data folder.");
+    check(load_data(&data), "Run from v5.0 root with the original data folder.");
     puts("kst,history_order,reset_order,order_changed,history_reads,reset_reads,"
          "full_reads,history_advice,reset_advice,full_advice,history_next_seconds");
     for (int i = 0; i < data.n; ++i) {

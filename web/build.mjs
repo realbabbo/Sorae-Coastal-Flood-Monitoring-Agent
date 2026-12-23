@@ -13,7 +13,7 @@ const shots = ["08220558", "08220648", "08221554", "08230713"].map(
   (t) => fs.existsSync("data/photos/office_" + t + ".jpg") ? "data:image/jpeg;base64," + b64("data/photos/office_" + t + ".jpg") : null,
 );
 const runs = JSON.parse(read("results/runs.json"));
-runs.push(JSON.parse(read("results/mock.json")));
+for (const scenario of ["mock", "outage"]) runs.push(JSON.parse(read("results/" + scenario + ".json")));
 const fields = read("data/replay.csv")
   .trim()
   .split(/\r?\n/)

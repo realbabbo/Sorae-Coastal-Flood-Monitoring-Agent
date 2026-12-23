@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 trap 'exit 2' HUP INT TERM
 mkdir "$tmp/bin" "$tmp/data" "$tmp/results" "$tmp/Verification" "$tmp/tests" "$tmp/.kma-cache"
-cp bin/verify_aws bin/sorae bin/unit bin/feedback_test bin/check_sorae bin/conflict_case bin/study "$tmp/bin/"
+cp bin/scenarios bin/verify_aws bin/sorae bin/unit bin/feedback_test bin/check_sorae bin/conflict_case bin/study "$tmp/bin/"
 cp data/forecast.csv data/photos.csv data/aws_precip.csv "$tmp/data/"
 cp results/kma_raw.sha256 "$tmp/results/"
 cp Verification/*.sh Verification/*.sha256 Verification/observations.csv Verification/synthetic.csv "$tmp/Verification/"

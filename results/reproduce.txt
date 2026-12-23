@@ -29,5 +29,7 @@ Full reads=4 decision=verify conflicts=1
 08-22 frames=20 full=80 read=60 monitor=0 verify=0 priority=20
 08-23 frames=56 full=224 read=186 monitor=0 verify=39 priority=17
 PASS 76/76 agreement. 304 -> 246, saved 58 (19.08%).
-PASS regenerated outputs: compare.csv, runs.json, orders.csv, observations.csv, synthetic.csv.
+PASS p16 mock: 06:45 advice monitor, decision priority, 60 s. Feedback at 06:48.
+PASS p17 mock: 06:49 feedback in request, missing tide and 4 rainfall readings, verify, 180 s.
+PASS regenerated outputs: compare.csv, runs.json, orders.csv, observations.csv, synthetic.csv, mock.json, outage.json.
 PASS online full: reproduced/online/

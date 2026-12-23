@@ -1,0 +1,15 @@
+Observed timestamps: 76
+History vs reset: 35 different orders, 0 different read counts, 0 different decisions.
+Total reads (history/reset/full): 246/246/304
+History vs full decision agreement: 76/76
+Synthetic inputs: 12960, decision differences: 580, fewer conflicts observed by early stopping: 840
+Early reads=2 decision=priority conflicts=0
+Full reads=4 decision=verify conflicts=1
+202408220648  967 cm  시흥 0.0 mm / 송도 0.0 mm / 신현동 0.0 mm  -> 우선점검 (60 s)
+202408230610  952 cm  시흥 0.0 mm / 송도 0.5 mm / 신현동 0.0 mm / 인천연수 0.0 mm  -> 재확인 (180 s)
+202408230611  952 cm  송도 0.5 mm / 시흥 0.0 mm / 신현동 0.0 mm / 인천연수 0.0 mm  -> 재확인 (180 s)
+202408230644  952 cm  송도 0.5 mm / 시흥 0.0 mm / 신현동 0.0 mm / 인천연수 0.0 mm  -> 재확인 (180 s)
+202408230645  952 cm  송도 0.5 mm / 시흥 0.5 mm  -> 우선점검 (60 s)
+08-22 frames=20 full=80 read=60 monitor=0 verify=0 priority=20
+08-23 frames=56 full=224 read=186 monitor=0 verify=39 priority=17
+PASS 76/76 agreement. 304 -> 246, saved 58 (19.08%).

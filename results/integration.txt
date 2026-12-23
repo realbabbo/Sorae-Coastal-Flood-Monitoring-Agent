@@ -1,4 +1,3 @@
-make: 'bin/feedback_test' is up to date.
 PASS isolated feedback write, outcome validation, earlier-only read
 PASS no credentials: exit 2, no live output
 Replay: 76 eligible, 3 outside. Full=304 adaptive=246 saved=19.08% agreement=76/76

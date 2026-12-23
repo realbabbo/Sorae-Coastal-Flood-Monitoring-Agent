@@ -1,12 +1,14 @@
 # 소래포구 연안 침수 감시 에이전트
 
-박승희 · 컴퓨터공학특강 V · 2026. 12. 24. · **v4.0**
+박승희 · 컴퓨터공학특강 V · 2026. 12. 24. · **v5.0**
 
 소래출장소 앞 통로를 언제 점검해야 할까? 2024년 8월 22일 시흥 관측소의 직전 한 시간 강수량은 세 촬영 시각 모두 0 mm였지만, 만조 때 통로가 잠겨 있었다. 이 프로그램은 인천의 만조 예보와 네 관측소의 강수 기록을 읽어 추가 조회 지점을 선택하고 담당자에게 현장 점검 여부와 재조회 간격을 제안한다.
 
+**바로 실행**　[소스 전체 내려받기](https://github.com/realbabbo/Sorae-Coastal-Flood-Monitoring-Agent/archive/refs/heads/main.zip) 후 압축을 풀고 **00_START.html**을 연다. 8월 23일 06:44와 06:45의 판단 과정을 차례로 볼 수 있다. 설치, 로그인, 인증 키가 필요 없다.
+
 ## 보고서의 실험을 다시 실행하려면
 
-[**소스 ZIP 다운로드**](https://github.com/realbabbo/Sorae-Coastal-Flood-Monitoring-Agent/archive/refs/heads/main.zip) 후 압축을 푼다. Linux 또는 Windows의 WSL에서 Makefile이 있는 폴더로 이동해 아래 명령을 실행한다. 개발 도구 준비는 2절에 있다.
+Linux 또는 Windows의 WSL에서 Makefile이 있는 폴더로 이동해 아래 명령을 실행한다. 개발 도구 준비는 2절에 있다.
 
 ```sh
 make -s verify
@@ -43,13 +45,15 @@ make -s verify
 
 ## 1. 브라우저에서 실행
 
-1. [제출 저장소](https://github.com/realbabbo/Sorae-Coastal-Flood-Monitoring-Agent)에서 **Code → Download ZIP**을 누른 뒤 압축을 푼다. 제출 묶음에서는 Source 폴더를 연다.
-2. **START.html**을 Chrome 또는 Edge로 연다. 인터넷 연결, API 키, 설치 과정이 필요 없다. GitHub의 파일 미리보기에서는 실행되지 않는다.
-3. **AUTO DEMO → START**를 누른다. 현장 기록과 실행 과정을 볼 수 있다. **STEP BY STEP**으로 전환한 뒤 왼쪽 항목을 선택하면 위쪽에 해당 C 함수, 아래쪽에 해당 입력과 결과가 표시된다.
-4. 입력에서 8월 23일 **06:44**와 **06:45**를 차례로 고르고 **대응 의사결정**을 선택한다. 재확인에서 우선점검으로 전환되는 과정은 발표 13~15쪽과 같다.
-5. **모의 API** 입력에서는 관찰 유지 제안을 받더라도 에이전트가 우선점검을 권하는지 확인한다. 외부 서비스가 호출되지 않는다.
+1. 압축을 푼 폴더에서 **00_START.html**을 Chrome 또는 Edge로 연다. 에이전트 실행만 자동으로 시작한다. GitHub 미리보기에서는 실행되지 않는다.
+2. **06:44**에는 네 관측소를 모두 조회하고 180초 후 재확인을 권한다. **06:45**에는 송도와 시흥 두 곳에서 각각 0.5 mm가 확인돼 조회를 마치고 우선점검을 권한다. 두 시각은 보관된 자료의 시각이다. 180초와 60초는 재조회 권장 간격이다.
+3. **단계별 확인**에서 관측 시각을 고르고 왼쪽 구조도의 항목을 선택하면 해당 C 함수와 출력이 함께 나온다. **START.html**을 열면 자동 진행 없이 시작한다.
+4. 입력 메뉴의 **모의 시험 1**과 **모의 시험 2**는 발표 16~17쪽에 해당한다. 각각 관찰 유지 제안에도 우선점검을 권하는 경우와 조위·강수 자료 미수신으로 재확인을 권하는 경우다.
+5. **결과 확인 및 피드백**에서 현장 상태를 선택할 수 있다. 오프라인 입력은 브라우저에 저장하며 실험 결과를 바꾸지 않는다. 실시간 연동은 직접 선택해야 한다.
 
-화면에는 C 프로그램에서 내보낸 기록과 소스, 현장 기록, WebAssembly가 포함되어 있다. 브라우저는 같은 C 판단 함수를 WebAssembly로 다시 실행해 결과를 확인한다. 이 화면은 개별 입력을 선택하는 검증용이다. 발표 순서에 맞춘 4분 53초 동영상과 자동 시연은 별도 제출 묶음에 있다.
+화면에는 C 프로그램의 실행 기록, 원본 함수와 WebAssembly가 들어 있다. 브라우저는 C 판단 함수의 WebAssembly 버전으로 권고와 주기를 다시 계산한다. [자동 실행 검사](results/entry.txt)에서 외부 요청이 없는지 확인했다. 원문 재추출과 실험 전체의 재실행은 2절의 명령으로 진행한다.
+
+제출 묶음은 소래출장소 앞 현장 사진을 표시한다. 공개본은 같은 시각의 관측표와 출처 링크를 제공한다. 사진은 판단 입력에 사용하지 않으며 두 버전의 수치 실험은 동일하다.
 
 ## 2. 실험 환경과 명령
 
@@ -64,7 +68,7 @@ sudo apt-get install -y build-essential libcurl4-openssl-dev curl ca-certificate
 
 | 명령 | 실행 내용 | 새로 생성되는 파일 또는 확인 기준 |
 | --- | --- | --- |
-| `make -s verify` | 기상청 원문 확인부터 5개 실험 결과 파일 대조까지 | `reproduced/online/`에 입력·결과·PASS 생성 |
+| `make -s verify` | 기상청 원문 확인부터 7개 실험 결과 파일 대조까지 | `reproduced/online/`에 입력·결과·PASS 생성 |
 | `make -s raw` | HTML 원문 검사와 강수량 재추출만 수행 | `reproduced/raw/`에 기록 316개와 입력 2종 생성 |
 | `make -s offline` | 동봉한 관측소별 강수 기록에서 동일 실험 재계산 | `reproduced/offline/`에 별도 저장 |
 | `make -s check-repro` | 기존 입력·결과 없이 재생성하고 변조·누락 4종 검사 | [검사 기록](results/repro_checks.txt) |
@@ -72,7 +76,7 @@ sudo apt-get install -y build-essential libcurl4-openssl-dev curl ca-certificate
 | `make -s audit` | 이력, 합성 입력, 충돌 반례와 발표 수치 점검 | 35개 순서 변화, 불일치 580건 |
 | `make -s demo` | 브라우저와 모의 연동 시험 | 5절 추가 환경 필요 |
 
-**결과 확인**은 `reproduced/online/results/compare.csv`에서 시작한다. `runs.json`에는 판단 근거, `orders.csv`에는 고정 순서 24개, `observations.csv`에는 기억 초기화 대조, `synthetic.csv`에는 합성 입력 교차표가 담긴다. 프로그램은 이 다섯 파일을 새로 만든 뒤 [기준 해시](Verification/outputs.sha256)와 대조한다. [직접 실행 예시](results/reproduce.txt)를 참고한다.
+**결과 확인**은 `reproduced/online/results/compare.csv`에서 시작한다. `runs.json`에는 판단 근거, `orders.csv`에는 고정 순서 24개, `observations.csv`에는 이력 초기화 대조, `synthetic.csv`에는 합성 입력 교차표가 담긴다. [모의 시험 코드](Verification/scenarios.c)는 [고정 응답](tests/live_mock.c)으로 06:45의 제안 처리, 06:48의 담당자 입력, 06:49의 재요청과 통신 장애를 검사해 [mock.json](results/mock.json)과 [outage.json](results/outage.json)을 만든다. 프로그램은 일곱 파일을 새로 만든 뒤 [기준 해시](Verification/outputs.sha256)와 대조한다. [직접 실행 예시](results/reproduce.txt)를 참고한다.
 
 **연결이 끊기면** 같은 명령을 다시 실행한다. 원문은 컴퓨터의 `.kma-cache/`에만 저장하고 검증을 통과한 파일을 재사용한다. 원문이 변경되면 검사를 멈춘다. 오프라인 재현은 직접 선택해야 한다. [실패 원인별 조치](docs/VALIDATION.md)를 참고한다.
 
@@ -80,10 +84,12 @@ sudo apt-get install -y build-essential libcurl4-openssl-dev curl ca-certificate
 
 ## 3. 판단 방법
 
+발표 12쪽의 단일 에이전트는 관측값을 읽을 때마다 강수 조건의 충족 가능성을 다시 계산한다. 최근 관측소별 조회 이력과 과거 실행 사례(최대 128건)를 구분해 관리한다. 연동 모드에서 담당자의 확인 결과는 results/feedback.csv에 저장하며 다음 요청에 이전 기록을 포함한다. 별도 데이터베이스 서버를 요구하지 않는다. CCTV·침수센서와 지형·배수시설 DB는 향후 연계 대상이다.
+
 | 역할 | 구현과 확인 지점 |
 |---|---|
 | 관측 자료 읽기 | src/data.c가 조석표와 시각별 강수량을 결합한다. 같은 지점·시각의 값이 충돌하면 한 값을 임의로 채택하지 않는다. |
-| 지점 선택과 기억 | src/engine.c의 plan과 src/policy.c의 choose가 직전 15분 안에 기준을 충족한 관측소를 우선한다. 동순위는 시흥, 송도, 신현동, 인천연수 순이다. |
+| 이력 저장·조회(Memory) | src/engine.c의 plan과 src/policy.c의 choose가 직전 15분 안에 기준을 충족한 관측소를 우선한다. 동순위는 시흥, 송도, 신현동, 인천연수 순이다. |
 | 추가 조회 | evaluate가 기준을 충족한 지점 수의 하한과 상한을 갱신한다. 하한이 2 미만이고 상한이 2 이상이며 미조회 지점이 있을 때만 needs_more가 추가 조회를 요청한다. |
 | 최종 권고 | src/policy.c의 enforce와 interval이 우선순위와 재조회 간격을 적용한다. |
 | 담당자 확인 | src/record.c가 이전 확인 결과를 보관한다. 연동 시 다음 요청에 이를 포함한다. 주어진 시각 이후의 기록은 참조하지 않는다. |
@@ -110,9 +116,11 @@ sudo apt-get install -y build-essential libcurl4-openssl-dev curl ca-certificate
 
 자료의 관측소 순서는 A 시흥(565), B 송도(631), C 신현동(367), D 인천연수(512)다. 내부 강수량은 0.1 mm 단위이며 −1은 결측, −2는 충돌, −3은 미조회다. 원자료 출처는 [data/origins.csv](data/origins.csv), [data/minute.csv](data/minute.csv), [data/forecast.csv](data/forecast.csv), [data/photos.csv](data/photos.csv)에 있다. 현장 사진은 시간 대조용이다.
 
+두 방식에서 우선점검 37회, 재확인 39회, 관찰 유지 0회였다. 이력 초기화 시 35개 시점에서 순서만 바뀌었다. 조회 감소는 강수 조건이 확정되면 읽기를 끝낸 데서 발생했다. [합성 입력 교차표](Verification/synthetic.csv)에서 전수 조회가 재확인을 권한 9,373건 중 조기 종료 결과는 재확인 8,793건, 우선점검 500건, 관찰 유지 80건이다. 후속 연구에서는 실제 침수 전 확보 시간과 관측값 충돌 처리 방식을 검증한다.
+
 ## 5. 선택 사항
 
-**브라우저와 모의 연동 재시험**에는 Linux, Node.js, Playwright, Chromium이 필요하다. 검증 후 아래 명령으로 오프라인 화면을 다시 만들고 두 브라우저 시험을 실행한다. 다른 서비스가 8765번 포트를 점유하지 않아야 한다.
+**브라우저와 모의 연동 재시험**에는 Linux, Node.js, Playwright, Chromium이 필요하다. 검증 후 아래 명령으로 오프라인 화면을 다시 만들고 브라우저 시험 세 가지을 실행한다. 다른 서비스가 8765번 포트를 점유하지 않아야 한다.
 
 ```sh
 npm install --no-save playwright
@@ -122,8 +130,10 @@ make -s demo
 
 이미 설치된 Chromium을 쓰려면 CHROME_BIN 환경변수에 실행 파일 경로를 설정한다. [tests/live_mock.c](tests/live_mock.c)와 [tests/live_mock.mjs](tests/live_mock.mjs)는 인터넷 통신을 모의 함수로 바꾸어 LLM 응답 처리와 담당자 피드백, 통신 실패를 검사한다. results/live_mock.txt에 시험 결과가 있다.
 
-**새 관측자료 연동**은 선택 사항이다. KMA_AUTH_KEY, KHOA_SERVICE_KEY, OPENAI_API_KEY를 실행 환경에만 설정한 뒤 `bin/sorae --serve`를 실행하고 http://127.0.0.1:8765/ 에서 LIVE RUN을 선택한다. 외부 서비스가 호출되며 사용료가 발생할 수 있다. OPENAI_MODEL 기본 구성은 gpt-4.1-mini다. 76개 시점의 실험과 모의 시험에서는 실제 LLM을 호출하지 않았다. 실제 연동은 기관별 권한과 응답 형식을 별도로 확인해야 한다. 주민 경보 발령과 시설 제어는 지원하지 않는다.
+**새 관측자료 연동**은 선택 사항이다. KMA_AUTH_KEY, KHOA_SERVICE_KEY, OPENAI_API_KEY를 실행 환경에만 설정한 뒤 `bin/sorae --serve`를 실행하고 http://127.0.0.1:8765/ 에서 실시간 연동을 선택한다. 외부 서비스가 호출되며 사용료가 발생할 수 있다. OPENAI_MODEL 기본 구성은 gpt-4.1-mini다. 76개 시점의 실험과 모의 시험에서는 실제 LLM을 호출하지 않았다. 실제 연동은 기관별 권한과 응답 형식을 별도로 확인해야 한다. 주민 경보 발령과 시설 제어는 지원하지 않는다.
 
-**Windows**에서는 오프라인 START.html을 바로 쓸 수 있다. 실행 파일을 별도로 만들려면 Zig와 GNU Make로 `make windows`를 실행해 bin/Sorae.exe를 생성한 후 REPLAY.cmd 또는 LIVE_RUN.cmd를 사용한다. 제출판 빌드와 모의 연동은 Linux에서 확인했다.
+**Windows**에서는 00_START.html을 바로 쓸 수 있다. 제출 묶음에는 x64용 bin/Sorae.exe도 포함된다. GitHub 공개본은 소스와 브라우저 실행본을 제공한다. 실행 파일을 별도로 만들려면 Zig와 GNU Make로 `make windows`를 실행해 bin/Sorae.exe를 생성한 후 REPLAY.cmd 또는 LIVE_RUN.cmd를 사용한다. 제출판 빌드와 모의 연동은 Linux에서 확인했다.
+
+**빌드 환경**은 C11과 GNU Make를 기준으로 하며 Windows와 WebAssembly 빌드에는 Zig 0.13.0을 사용했다.
 
 **WebAssembly 재빌드**는 Zig가 있는 환경에서 `make wasm`을 실행한 다음 `make start`를 실행한다. 기본 시연에는 이미 컴파일한 web/policy.wasm이 포함된다.

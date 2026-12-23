@@ -78,7 +78,7 @@ static void test_api(void) {
           r.final.decision == PRIORITY && r.steps[0].gauge == 1 && r.steps[1].gauge == 0);
     char *json = serialize(&r, "mock");
     CHECK(json && !strstr(json, "unit-key"));
-    FILE *out = fopen("results/mock.json", "wb");
+    FILE *out = tmpfile(); /* The complete mock logs belong to the scenario test. */
     CHECK(out != NULL);
     fprintf(out, "%s\n", json);
     fclose(out);

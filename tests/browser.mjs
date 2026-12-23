@@ -47,6 +47,8 @@ try {
     embedded.wasm,
     fs.readFileSync("web/policy.wasm").toString("base64"),
   );
+  assert.deepEqual(embedded.runs[81], JSON.parse(fs.readFileSync("results/outage.json")));
+  assert.equal(await page.locator(".node .letter").count(), 0);
   assert.equal(
     await page.evaluate(
       () =>
@@ -65,10 +67,10 @@ try {
             engine.action(r.decision) === r.action,
         ).length,
     ),
-    81,
+    82,
   );
   console.log(
-    "PASS embedded C/H files, 81 C logs, WASM/native action + interval consistency",
+    "PASS embedded C/H files, 82 C logs, WASM/native action + interval consistency",
   );
   for (const [w, h] of [
     [1366, 768],
@@ -212,7 +214,7 @@ try {
     "PASS automatic playback (4x), pause/resume, back/forward/reset, log jump, copy, fullscreen, feedback",
     visited[1],
   );
-  for (let i = 0; i < 81; i++) {
+  for (let i = 0; i < 82; i++) {
     await page.selectOption("#case", String(i));
     await page.evaluate(() => selectNode("G"));
     assert(
@@ -265,7 +267,7 @@ try {
   );
   assert.deepEqual(errors, []);
   console.log(
-    "PASS 81 outcome displays; offline external requests=0; loopback GET, rejection=403, missing keys=503, LIVE UI error. page errors=0",
+    "PASS 82 outcome displays; offline external requests=0; loopback GET, rejection=403, missing keys=503, LIVE UI error. page errors=0",
   );
 } finally {
   if (child) child.kill();

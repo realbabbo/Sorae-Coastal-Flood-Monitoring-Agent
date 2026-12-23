@@ -1,4 +1,4 @@
-/* Recreate the case sequence and verify the numerical claims in the v4.0 paper.
+/* Recreate the case sequence and verify the numerical claims in the v5.0 paper.
    This is an offline check. No outcome from a later frame is passed to the agent. */
 #include "agent.h"
 #include <stdio.h>

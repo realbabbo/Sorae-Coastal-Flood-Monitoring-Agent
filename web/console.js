@@ -16,7 +16,7 @@ const labels = {
   E: "추가 정보 수집 계획",
   F: "도구 선택 및 실행",
   G: "대응 의사결정",
-  H: "과거 사례 및 기억",
+  H: "이력 저장·조회(Memory)",
   I: "기상청 API",
   J: "국립해양조사원 API",
   K: "CCTV·침수센서",
@@ -24,7 +24,7 @@ const labels = {
   M: "담당자에게 대응 권고",
   N: "결과 확인 및 피드백",
 };
-const actions = ["관찰 유지", "재확인", "우선점검", "감시창 밖"],
+const actions = ["관찰 유지", "재확인", "우선점검", "집중 감시 제외"],
   gauge = ["시흥", "송도", "신현동", "인천연수"];
 const rec = [
   "정기 관측을 이어가고 새 자료가 들어오면 다시 평가합니다.",
@@ -32,7 +32,7 @@ const rec = [
   "담당자에게 통로 수위와 배수 상태를 우선 확인하고 접근 관리 필요성을 검토하도록 권고합니다.",
   "가장 가까운 당일 고조와 60분 넘게 떨어져 있습니다. 이 규칙은 침수 위험을 판정하지 않습니다.",
 ];
-const names = ["관측 재생", "시뮬레이션", "모의 API", "실시간 API"];
+const names = ["관측 재생", "시뮬레이션", "모의 시험", "실시간 API"];
 const funcs = {
   A: ["check_goal", "photo_record"],
   B: ["run_agent", "load_data"],
@@ -190,17 +190,8 @@ function diagram() {
           labels[id] +
           "</title>" +
           shape +
-          (ext
-            ? ""
-            : '<rect class="letterbg" x="12" y="' +
-              (h / 2 - 11 + (id === "H" ? 5 : 0)) +
-              '" width="23" height="23" rx="6"/><text class="letter" x="23.5" y="' +
-              (h / 2 + 5 + (id === "H" ? 5 : 0)) +
-              '" text-anchor="middle">' +
-              id +
-              "</text>") +
           '<text class="label" x="' +
-          (w / 2 + (ext ? 0 : 15)) +
+          (w / 2) +
           '" y="' +
           (h / 2 + (ext ? -2 : id === "H" ? 10 : 5)) +
           '" text-anchor="middle" ' +
@@ -354,6 +345,7 @@ function trace() {
   $("progress").max = events.length - 1;
 }
 function selectNode(id) {
+  route = false;
   stop();
   pane = "view";
   trace();
@@ -377,16 +369,16 @@ function photo22() {
   if (!shots.slice(0,3).every(Boolean)) return `<div class="eyebrow">2024. 08. 22　소래출장소 앞 통로</div>
   <h2>시흥 강수량이 같아도 통로의 상태는 달랐다</h2>
   <table class="fielddata"><tr><th>시각</th><th>시흥 60분</th><th>현장 기록</th></tr>
-  <tr><td>05:58</td><td>0 mm</td><td>통로에 물이 고임</td></tr>
-  <tr><td>06:48</td><td>0 mm</td><td>통로 침수와 안전 펜스 확인</td></tr>
-  <tr><td>15:54</td><td>0 mm</td><td>물이 빠져 바닥이 드러남</td></tr></table>
+  <tr><td>05:58</td><td>0 mm</td><td>주의 단계 · 통로에 물이 고임</td></tr>
+  <tr><td>06:48</td><td>0 mm</td><td>경계 단계 · 통로 침수와 안전 펜스</td></tr>
+  <tr><td>15:54</td><td>0 mm</td><td>평시 · 물이 빠져 바닥이 드러남</td></tr></table>
   <p>시흥 관측소는 통로에서 약 3.5 km 떨어져 있다. 현장 기록은 판단 결과를 해석하는 데 사용했다.</p>
   <div class="cite">${fieldSource}</div>`;
 
   const t = ["05:58", "06:48", "15:54"],
-    msg = ["통로 안쪽에 물이 보인다.", "물이 차고 안전 펜스가 놓였다.", "물이 빠져 바닥이 드러났다."];
+    msg = ["주의 단계 · 통로에 물 고임", "경계 단계 · 통로 침수와 안전 펜스", "평시 · 물이 빠진 통로"];
   return (
-    '<div class="eyebrow">2024. 08. 22　 /　소래출장소 인근　 ·　사후 현장 기록</div><h2>소래포구 통로가 잠긴 시각, 인근 1시간 강수량은 0mm였다.</h2><div class="grid3 shots">' +
+    '<div class="eyebrow">2024. 08. 22　 /　소래출장소 인근　 ·　사후 현장 기록</div><h2>소래포구 통로 침수 때 시흥의 60분 강수량은 0 mm였다.</h2><div class="grid3 shots">' +
     t
       .map(
         (time, i) =>
@@ -403,7 +395,7 @@ function photo22() {
           "</figcaption></figure>",
       )
       .join("") +
-    '</div><p class="caution">약 3.5km 떨어진 시흥 관측소의 직전 1시간 강수량은 세 시점 모두 0mm였다.<br>이 기록으로 소래포구 현장의 강우 여부나 침수 원인을 단정할 수 없다.</p><div class="cite">' +
+    '</div><p class="caution">약 3.5km 떨어진 시흥 관측소의 직전 1시간 강수량은 세 시점 모두 0 mm였다.<br>이 기록으로 소래포구 현장의 강우 여부나 침수 원인을 단정할 수 없다.</p><div class="cite">' +
     cite +
     "</div>"
   );
@@ -477,14 +469,14 @@ function graph() {
   );
 }
 function reason(v) {
-  if (run.cm < 0) return "조위 자료 없음 · 예측값과 시각을 확인해야 합니다.";
-  if (v.conflict) return "같은 지점·시각의 값이 충돌합니다. 원자료를 재확인합니다.";
+  if (run.cm < 0) return "1순위. 조위 자료를 받지 못해 예측값과 시각을 다시 확인합니다.";
+  if (v.conflict) return "1순위. 같은 지점·시각의 값이 충돌합니다. 원자료를 재확인합니다.";
   if (Math.abs(run.lag) > 60) return "당일 고조 전후 60분 범위 밖입니다.";
-  if (run.cm >= 953) return "인천 예측 고조위가 953cm 이상으로 경계·위험 단계입니다. 강수량과 관계없이 우선점검을 유지합니다.";
+  if (run.cm >= 953) return "3순위. 경계 단계 이상(953 cm 이상)이므로 강수량과 관계없이 우선점검합니다.";
   if (run.cm >= 906 && v.low >= 2)
-    return "주의 단계에서 두 곳 이상에서 0.5mm 이상의 강수가 확인됐습니다.";
-  if (v.missing) return "결측을 0mm로 대체하지 않았습니다. 자료를 다시 확인합니다.";
-  if (v.sensitive) return "예측 고조위가 1cm 높아지면 판단이 달라질 수 있습니다.";
+    return "3순위. 주의 단계에서 두 곳 이상이 직전 60분 강수량 0.5 mm 이상입니다.";
+  if (v.missing) return "결측을 0 mm로 대체하지 않았습니다. 자료를 다시 확인합니다.";
+  if (v.sensitive) return "4순위. 예측 고조위가 1 cm만 높아져도 우선점검 조건에 도달합니다.";
   if (v.low >= 2) return "두 곳 이상에서 강수가 관측됐습니다. 배수 상태를 확인합니다.";
   return "관측 범위에서 우선점검 조건을 충족하지 않았습니다.";
 }
@@ -520,16 +512,16 @@ function output() {
     cm +
     "</div>" +
     lag +
-    '</div><div>강수 ≥ 0.5 mm<div class="metric">' +
+    '</div><div>강수 기준 충족 범위<div class="metric">' +
     showRange(v) +
     "</div>" +
     n +
-    ' / 4곳 조회</div><div>점검 우선순위<div class="metric ' +
+    ' / 4곳 조회</div><div>점검 권고<div class="metric ' +
     (n === run.steps.length && run.decision === 2 ? "red" : "") +
     '">' +
     (n === run.steps.length ? actions[run.decision] : "수집 중") +
     "</div>" +
-    (n === run.steps.length ? run.cycle + "초 후 재관측" : "미확정") +
+    (n === run.steps.length ? run.cycle + "초 후 재조회 권장" : "미확정") +
     "</div></div>";
   const detail =
     "<table><tr><th>관측소</th><th>직전 60분</th><th>선택 주체</th><th>강수 지점 범위</th></tr>" +
@@ -561,7 +553,7 @@ function output() {
   const foot =
     '<p class="cite">이 수치는 침수 확률이나 수심이 아닙니다. 연구용 점검 기준이며 외부 경보를 발령하지 않습니다.</p>';
   const past = run.past
-    ? "<p>조회 결과　<b>" +
+    ? "<p>과거 유사 사례　<b>" +
       stamp(run.past) +
       " KST</b>　예측 고조위 " +
       run.pastCm +
@@ -640,7 +632,7 @@ function output() {
         "곳. 유효한 값만 강수 여부에 반영합니다.</p>";
       break;
     case "D":
-      title = "강수가 기준을 넘은 관측소는 " + showRange(v) + "입니다.";
+      title = "강수 기준을 충족한 관측소는 " + showRange(v) + "입니다.";
       body =
         stats +
         stepRows +
@@ -692,7 +684,7 @@ function output() {
         ' KST</p><div class="note">' +
         (run.mode === "replay"
           ? "조석표 전사값 · 22일 06:29 967cm / 23일 07:06 952cm. 인천 기준면(D.L.) 기준이며 소래포구 현장 실측 수위와 다릅니다."
-          : "응답 상태　" + (run.mode === "mock" ? "모의 조석 응답" : esc(run.source))) +
+          : "응답 상태　" + (run.mode === "mock" ? (run.cm < 0 ? "조위 자료 미수신" : "모의 조석 응답") : esc(run.source))) +
         "</div><p>고조 전후 60분을 점검합니다. 예측 고조위 953cm 이상은 강수와 무관하게 우선점검하며 906cm 이상 953cm 미만은 두 지점의 강수 조건을 함께 봅니다.</p>" +
         foot;
       break;
@@ -718,7 +710,7 @@ function output() {
       break;
     case "G":
     case "M":
-      title = (id === "G" ? "C 안전 규칙의 최종 판단　" : "담당자 권고　") + actions[run.decision];
+      title = (id === "G" ? "판단 우선순위에 따른 권고　" : "담당자 권고　") + actions[run.decision];
       body =
         stats +
         "<p><b>판단 근거</b>　" +
@@ -728,15 +720,15 @@ function output() {
           ? rec[run.action]
           : "<b>" +
             (run.mode === "mock"
-              ? "모의 모델"
+              ? (run.failures ? "통신 장애" : "LLM 모의 제안")
               : run.mode === "live" && !run.failures
                 ? "OpenAI 제안"
                 : "실행 상태") +
             "</b>　" +
-            (run.mode === "mock" || (run.mode === "live" && !run.failures)
+            ((run.mode === "mock" && !run.failures) || (run.mode === "live" && !run.failures)
               ? actions[run.proposal] + " · "
               : "") +
-            esc(run.note)) +
+            esc(run.mode === "mock" && run.failures ? "조위와 강수량 4곳 모두 결측. 0 mm로 대체하지 않고 재확인합니다." : run.note)) +
         "</div>" +
         past +
         foot;
@@ -748,7 +740,7 @@ function output() {
         moment +
         " · " +
         actions[run.decision] +
-        "　 /　다음 주기 " +
+        "　 /　재조회 권장 간격 " +
         run.cycle +
         "초</p><p>" +
         rec[run.action] +
@@ -773,8 +765,8 @@ function planner(z) {
       ? "모의 LLM"
       : "OpenAI"
     : z.planner === -1
-      ? "C 대체 규칙"
-      : "C 선택 정책";
+      ? "대체 조회 순서"
+      : "조회 순서 규칙";
 }
 function summary(e) {
   const s = run.steps[Math.min(e.n, run.steps.length - 1)],
@@ -801,7 +793,7 @@ function summary(e) {
   );
 }
 function fkey() {
-  return "sorae1." + run.mode + "." + run.time + "." + run.cm;
+  return "sorae5." + run.mode + "." + run.time + "." + run.cm;
 }
 function stored() {
   try {
@@ -812,7 +804,7 @@ function stored() {
 }
 function historyText() {
   if (!run.past || run.mode !== "replay") return "";
-  const k = "sorae1.replay." + run.past + "." + run.pastCm;
+  const k = "sorae5.replay." + run.past + "." + run.pastCm;
   try {
     return cache[k] || localStorage.getItem(k) || "";
   } catch {
@@ -863,7 +855,7 @@ function render() {
   $("start").textContent = busy
     ? "수집 중…"
     : mode === "live"
-      ? "▶　LIVE RUN"
+      ? "▶　실시간 연동"
       : playing
         ? "Ⅱ　일시정지"
         : "▶　START";
@@ -908,13 +900,34 @@ function stop() {
   clearTimeout(timer);
 }
 function jump(pos) {
+  route = false;
   stop();
   idx = Math.min(Math.max(0, pos), events.length - 1);
   pane = "view";
   render();
 }
+// The entry point replays the two consecutive stored observations only.
+// No slides, video, external calls or real-time mode are opened on load.
+let route = false;
+function beginCase(t) {
+  run = getRun(t);
+  $("case").value = String(runs.indexOf(run));
+  trace();
+  idx = 2; // Start at the tide input, skip the contextual photo review.
+  pane = "view";
+  playing = true;
+  render();
+  tick();
+}
 function tick() {
+  if (route && idx === events.length - 1 && run.time === 202408230644) {
+    timer = setTimeout(() => {
+      if (playing && route) beginCase(202408230645);
+    }, 3200 / +$("speed").value);
+    return;
+  }
   if (idx >= events.length - 1) {
+    route = false;
     stop();
     render();
     return;
@@ -926,7 +939,7 @@ function tick() {
       render();
       tick();
     },
-    (["A", "B", "G", "M"].includes(events[idx].id) ? 4800 : 2250) / +$("speed").value,
+    (route ? (["G", "M"].includes(events[idx].id) ? 4100 : 1300) : (["A", "B", "G", "M"].includes(events[idx].id) ? 4800 : 2250)) / +$("speed").value,
   );
 }
 function toggle() {
@@ -939,7 +952,7 @@ function toggle() {
     render();
     return;
   }
-  if (idx === events.length - 1) idx = 0;
+  if (idx === events.length - 1 && !route) idx = 0;
   playing = true;
   pane = "view";
   render();
@@ -968,7 +981,7 @@ async function live() {
   if (location.origin !== "http://127.0.0.1:8765") {
     cancelLive();
     render();
-    return pop("LIVE RUN 실행 환경", liveGuide);
+    return pop("실시간 연동 환경", liveGuide);
   }
   busy = true;
   liveError = "";
@@ -999,6 +1012,7 @@ async function live() {
   }
 }
 function changeMode(m) {
+  route = false;
   stop();
   cancelLive();
   mode = m;
@@ -1014,7 +1028,7 @@ function changeMode(m) {
     idx = events.length - 3;
   }
   render();
-  if (m === "live" && location.protocol === "file:") pop("LIVE RUN 실행 환경", liveGuide);
+  if (m === "live" && location.protocol === "file:") pop("실시간 연동 환경", liveGuide);
 }
 function setup() {
   diagram();
@@ -1032,7 +1046,7 @@ function setup() {
           (r.mode === "replay"
             ? "관측 재생  ·  " + stamp(r.time) + "  /  " + actions[r.decision]
             : r.mode === "mock"
-              ? "모의 API  ·  LLM 제안과 규칙의 불일치"
+              ? (r.failures ? "모의 시험 2  ·  조위·강수 미수신" : "모의 시험 1  ·  LLM 관찰 유지 제안")
               : "시뮬레이션  ·  " +
                 ["강수 결측", "동일 지점 충돌", "낮은 신호", "API 자료 없음"][runs.indexOf(r) - 76]) +
           "</option>",
@@ -1044,6 +1058,7 @@ function setup() {
     group("예외 상황", runs.slice(76)) +
     group("전체 관측 재생 · 76개 시각", runs.slice(0, 76));
   $("case").onchange = () => {
+  route = false;
     stop();
     run = runs[+$("case").value];
     trace();
@@ -1068,7 +1083,7 @@ function setup() {
   };
   $("start").onclick = () => {
     if (mode === "live") return live();
-    if (playing) return toggle();
+    if (playing || route) return toggle();
     trace();
     idx = 0;
     toggle();
@@ -1097,8 +1112,8 @@ function setup() {
   };
   $("help").onclick = () =>
     pop(
-      "소래포구 연안 침수 감시 에이전트 v4.0",
-      "<p><b>AUTO DEMO</b>에서 START를 누르면 현장 사례와 현재 선택한 C 실행 기록을 재생합니다. <b>STEP BY STEP</b>에서는 왼쪽 노드를 선택합니다. 상단 함수명 목록에서 관련 코드를 바꿀 수 있습니다.</p><p>파란색 계열 선은 정보 경로이며 녹색은 현재 선택한 단계입니다. 강조 코드는 해당 단계의 대표 구문입니다. 점선 노드는 향후 연계 대상입니다.</p><p>‘모의 API’는 고정 응답으로 구현 동작을 시험한 기록입니다. 실제 OpenAI 답변과 구분합니다. 현장 사진은 위험 판단에서 제외했습니다.</p>" +
+      "소래포구 연안 침수 감시 에이전트 v5.0",
+      "<p><b>00_START.html</b>은 8월 23일 06:44와 06:45의 에이전트 실행 기록을 차례로 보여 줍니다. 두 시각은 저장된 관측 시각입니다. <b>단계별 확인</b>에서는 입력을 고르고 왼쪽의 단계를 선택합니다. 상단 함수명 목록에서 관련 코드를 바꿀 수 있습니다.</p><p>파란색 계열 선은 정보 경로이며 녹색은 현재 선택한 단계입니다. 강조 코드는 해당 단계의 대표 구문입니다. 점선 노드는 향후 연계 대상입니다.</p><p>두 모의 시험은 고정 응답과 통신 장애로 구현 동작을 시험한 기록입니다. 실제 OpenAI 답변과 구분합니다. 현장 사진은 위험 판단에서 제외했습니다.</p>" +
         liveGuide,
     );
   $("watch").onclick = () => {
@@ -1129,3 +1144,7 @@ function setup() {
   render();
 }
 setup();
+if (location.pathname.endsWith("/00_START.html") || location.hash === "#agent") {
+  route = true;
+  beginCase(202408230644);
+}

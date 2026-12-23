@@ -44,7 +44,7 @@ audit: bin/check_sorae bin/conflict_case bin/study
 	cmp results/synthetic.csv Verification/synthetic.csv
 	bin/conflict_case
 	bin/study
-REPRO = bin/verify_aws bin/sorae bin/unit bin/feedback_test bin/check_sorae bin/conflict_case bin/study
+REPRO = bin/scenarios bin/verify_aws bin/sorae bin/unit bin/feedback_test bin/check_sorae bin/conflict_case bin/study
 raw: bin/verify_aws
 	sh Verification/reproduce.sh online raw
 verify: $(REPRO)
@@ -54,9 +54,14 @@ offline: $(REPRO)
 check-repro: $(REPRO)
 	sh tests/repro_checks.sh
 .PHONY: offline check-repro
-demo:
+demo: bin/sorae
 	node web/build.mjs
 	mkdir -p assets
 	node tests/browser.mjs
 	node tests/live_mock.mjs
+	node tests/entry.mjs
 .PHONY: audit raw verify demo
+
+# Mock transport and clock, never link the network implementation for these two trials.
+bin/scenarios: Verification/scenarios.c tests/live_mock.c $(REVIEW) src/agent.h | bin
+	$(CC) $(CFLAGS) Verification/scenarios.c tests/live_mock.c $(REVIEW) -Wl,--wrap=time -lm -o $@
