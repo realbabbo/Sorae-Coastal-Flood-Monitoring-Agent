@@ -1,0 +1,5 @@
+full_advice,early_monitor,early_verify,early_priority,early_outside
+monitor,400,0,0,0
+verify,80,8793,500,0
+priority,0,0,3187,0
+outside,0,0,0,0

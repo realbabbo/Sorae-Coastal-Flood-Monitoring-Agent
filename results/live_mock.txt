@@ -1,0 +1,4 @@
+PASS simulated LIVE round 1: server to browser, 952cm, 631->565, M to priority, 60s
+PASS feedback written and included in next model request; two JSON lines match browser
+PASS simulated outage round 2: tide unavailable, four missing, fallback verify, 180s
+Test-only fixtures and clock. No external network calls or real API credentials.

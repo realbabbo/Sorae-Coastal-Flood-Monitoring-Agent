@@ -1,0 +1,6 @@
+PASS synthetic factorial: 12960 combinations, action differences=580, fewer conflicts observed=840
+Fixed early-stop permutations 24: min=241 max=279 lessThan246=6 equal246=2
+PASS API: station/time, duplicates, schema, invalid response, outage, fallback, safety override, 3 mock model decisions
+PASS 34468 checks. No external service calls.
+Replay: 76 eligible, 3 outside. Full=304 adaptive=246 saved=19.08% agreement=76/76
+Actions: priority=37 verify=39 monitor=0. Reads: 2=17 3=24 4=35

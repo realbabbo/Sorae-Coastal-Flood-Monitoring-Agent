@@ -1,0 +1,2 @@
+KMA tables: 79, matching RN60 fields: 316/316 (including missing=23)
+PASS archived minute reports and RN60 reference.

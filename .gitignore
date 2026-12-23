@@ -1,0 +1,17 @@
+.env
+.env.*
+node_modules/
+*.lib
+*.pdb
+*.obj
+*.o
+bin/unit
+bin/verify_aws
+results/feedback.csv
+results/live.jsonl
+bin/feedback_test
+
+bin/
+assets/
+results/observations.csv
+results/synthetic.csv

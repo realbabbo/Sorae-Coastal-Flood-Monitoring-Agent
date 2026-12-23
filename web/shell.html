@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>소래포구 연안 침수 감시 에이전트 · 박승희 | SORAE v4.0</title>
+<style>/*STYLE*/</style></head>
+<body>
+<header>
+<div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#40e1c6"/><path d="M8 18 Q14 12 20 18T32 18 M8 25 Q14 19 20 25T32 25 M14 11H26" stroke="#0b2e3d" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><div class="brandline">SORAE <small>v4.0</small></div><div class="subtitle">소래포구 연안 침수 감시 에이전트</div></div></div>
+<div class="modes" aria-label="실행 모드"><button data-mode="auto" class="sel">AUTO DEMO</button><button data-mode="step">STEP BY STEP</button><button data-mode="live">LIVE RUN</button></div>
+<div class="headright"><div class="status" id="modeStatus"></div><button class="square" id="help" title="사용 안내" aria-label="사용 안내">?</button><button class="square" id="screen" title="전체화면" aria-label="전체화면"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button></div>
+</header>
+<nav>
+<div class="player">
+<button class="cta" id="start">▶　START</button>
+<button class="control" id="reset" title="처음부터" aria-label="처음부터">↺</button>
+<button class="control" id="back" title="이전 단계" aria-label="이전 단계">❮</button>
+<button class="control" id="play" title="재생 또는 일시정지" aria-label="재생 또는 일시정지">▶</button>
+<button class="control" id="next" title="다음 단계" aria-label="다음 단계">❯</button>
+<span id="idx"></span>
+<input type="range" id="progress" aria-label="실행 단계" min="0" max="20" value="0">
+<select id="speed" title="재생 속도" aria-label="재생 속도"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="0.5">0.5×</option></select>
+</div>
+<div class="case"><span>입력</span><select id="case" aria-label="관측 시각과 실험 선택"></select><button id="watch" hidden>반복 꺼짐</button></div>
+</nav>
+<main>
+<aside>
+<div class="bar"><strong>시스템 아키텍처</strong><span class="tag">SINGLE AGENT</span></div>
+<section id="diagram"></section>
+<div class="legend"><span><i></i>선택·실행</span><span><i></i>구현</span><span><i></i>향후 연계</span><span id="runtime">C11</span></div>
+</aside>
+<article>
+<section class="source">
+<div class="bar"><strong>Source Code Viewer</strong><span id="filename"></span><select id="func" aria-label="관련 함수"></select><button class="copy" id="copy">복사</button></div>
+<div id="source" tabindex="0" aria-label="C 소스코드"></div>
+</section>
+<section class="execution">
+<div class="bar"><strong>Execution Viewer</strong><span id="active"></span><div class="tabs"><button id="view">실행 결과</button><button id="photos">현장 기록</button><button id="logs">로그</button></div></div>
+<div id="output" tabindex="0" aria-live="polite"></div>
+</section>
+</article>
+</main>
+<footer><span>소래포구 연안 침수 감시 에이전트　 |　 2026. 12. 24.</span><span>연구용 · 공식 경보 미발령　 |　 제출자 박승희</span></footer>
+<dialog id="dialog"><button id="close" aria-label="닫기">×</button><div id="info"></div></dialog>
+<script id="payload" type="application/json">/*BUNDLE*/</script>
+<script>/*PROGRAM*/</script></body></html>

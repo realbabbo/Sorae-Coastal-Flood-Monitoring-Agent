@@ -1,0 +1,5 @@
+Chromium 141.0.7390.0
+PASS embedded C/H files, 81 C logs, WASM/native action + interval consistency
+PASS 14/14 nodes, 40 function views and line numbers, field records at 1366/1920/1500 px
+PASS automatic playback (4x), pause/resume, back/forward/reset, log jump, copy, fullscreen, feedback ABJCDEFICDEFICDHGMN
+PASS 81 outcome displays; offline external requests=0; loopback GET, rejection=403, missing keys=503, LIVE UI error. page errors=0

@@ -1,0 +1,8 @@
+* -text
+*.jpg binary
+*.exe binary
+*.png binary
+*.wasm binary
+*.docx binary
+*.pptx binary
+*.pdf binary
