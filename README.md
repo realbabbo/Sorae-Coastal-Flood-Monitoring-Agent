@@ -39,7 +39,7 @@ make -s verify
 
 [실행 기록](results/reproduce.txt) · [발표와 보고서의 근거](docs/VALIDATION.md) · [합성 사례 해설](Verification/REVIEW.md)
 
-기상청(2024)의 [지상(방재, AWS) 기상관측자료](https://www.data.go.kr/data/15043647/fileData.do)를 공공누리 제1유형(출처 표시)에 따라 이용했다. [기상청 저작권 정책](https://www.weather.go.kr/kma/guide/copyright.jsp)을 고려해 웹페이지 전체는 배포하지 않는다. 현장 사진은 [자료집 123~125쪽](https://www.ii.re.kr/storage/data/2026/01/22/DATA_ATTACH_1769069829900.pdf#page=123)에서 확인할 수 있다.
+**강수 관측자료 출처**는 기상청(2024), [지상(방재, AWS) 기상관측자료](https://www.data.go.kr/data/15043647/fileData.do)다. 신현동(367)은 경기도가 설치한 관측소로 경기도와 기상청이 자료를 공동활용한다. 관측자료의 권리는 기상청과 해당 제공기관에 있다. 공공데이터포털은 공공누리 제1유형(출처 표시)과 제3자 저작권 표시를 함께 안내한다. [기상청 저작권 정책](https://www.weather.go.kr/kma/guide/copyright.jsp)을 고려해 웹페이지 전체는 배포하지 않는다. 현장 사진은 [자료집 123~125쪽](https://www.ii.re.kr/storage/data/2026/01/22/DATA_ATTACH_1769069829900.pdf#page=123)에서 확인할 수 있다.
 
 ## 1. 브라우저에서 실행
 
